@@ -1,35 +1,32 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" class="scroll-smooth">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/logo.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- SEO Meta Tags -->
-  <title>Ibrahim Al-Batrawshy | Flutter & Front-End Developer</title>
-  <meta name="description"
-    content="Portfolio of Ibrahim Al-Batrawshy, a passionate Flutter and Front-End Developer building fast, scalable mobile apps and modern web experiences." />
-  <meta name="keywords"
-    content="Ibrahim Al-Batrawshy, Flutter Developer, Front-End Developer, React, Mobile Apps, Web Development" />
-  <meta name="author" content="Ibrahim Al-Batrawshy" />
-
-  <!-- Open Graph / Social -->
-  <meta property="og:title" content="Ibrahim Al-Batrawshy | Developer Portfolio" />
-  <meta property="og:description"
-    content="Portfolio of Ibrahim Al-Batrawshy, a passionate Flutter and Front-End Developer." />
-  <meta property="og:type" content="website" />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    rel="stylesheet">
-</head>
-
-<body class="bg-[#0a0a0a] text-gray-200">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="theme-color" content="#eef4fc" />
+    <script>
+      const root = document.documentElement;
+      let themePreference;
+      try {
+        themePreference = localStorage.getItem('portfolio-theme');
+      } catch {
+        // The site can still follow the system theme if storage is unavailable.
+      }
+      if (themePreference === 'light' || themePreference === 'dark') {
+        root.dataset.themePreference = themePreference;
+      }
+      root.dataset.theme = root.dataset.themePreference ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <title>Ibrahim Al-Batrawshy | Flutter &amp; React Developer</title>
+    <meta name="description" content="Ibrahim Al-Batrawshy's portfolio. Flutter apps, React websites, and the projects behind them." />
+    <meta property="og:title" content="Ibrahim Al-Batrawshy | Flutter &amp; React Developer" />
+    <meta property="og:description" content="Flutter apps, React websites, and the projects behind them." />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

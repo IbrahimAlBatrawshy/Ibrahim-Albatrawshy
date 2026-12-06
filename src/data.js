@@ -1,6 +1,5 @@
-import React from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaCss3Alt, FaReact, FaNodeJs, FaHtml5, FaJava } from 'react-icons/fa';
-import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma } from 'react-icons/si';
+import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma, SiFastapi, SiPython, SiCplusplus } from 'react-icons/si';
 
 import imgHiddenTres from './assets/Hidden tres.png';
 import imgGradProject from './assets/Horas.png';
@@ -13,8 +12,8 @@ import imgDarAlNukhbah from './assets/1.png';
 export const personalInfo = {
     name: "Ibrahim Al-Batrawshy",
     role: "Software Engineer | Flutter & React",
-    tagline: "Building scalable cross-platform mobile apps and modern web experiences with clean code and exceptional UI/UX.",
-    about: "Junior Software Engineer specializing in Flutter and React development with experience building scalable cross-platform and web applications using Firebase, REST APIs, and modern frontend architectures. Passionate about clean code, performance optimization, and responsive UI/UX design.",
+    tagline: "I build mobile apps with Flutter and websites with React. My work includes online shops, learning apps, and an exam proctoring tool.",
+    about: "I'm a junior software engineer with training in React at ITI and Flutter at DEPI. I've worked on responsive interfaces, Firebase sign-in, and apps that keep their state between sessions.",
     socials: [
         { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimalbatrawshy/" },
         { label: "GitHub", icon: FaGithub, url: "https://github.com/IbrahimAlBatrawshy" },
@@ -27,6 +26,8 @@ export const skills = {
         { name: "Dart", icon: SiDart, color: "text-blue-400" },
         { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
         { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
+        { name: "Python", icon: SiPython, color: "text-yellow-300" },
+        { name: "C++", icon: SiCplusplus, color: "text-blue-400" },
         { name: "Java", icon: FaJava, color: "text-red-500" }
     ],
     "Mobile": [
@@ -49,6 +50,7 @@ export const skills = {
     ],
     "Tools & Backend": [
         { name: "Firebase", icon: SiFirebase, color: "text-amber-500" },
+        { name: "FastAPI", icon: SiFastapi, color: "text-emerald-400" },
         { name: "REST APIs", icon: FaNodeJs, color: "text-green-500" },
         { name: "PocketBase", icon: SiFirebase, color: "text-teal-400" },
         { name: "Git / GitHub", icon: SiGit, color: "text-orange-600" },
@@ -62,9 +64,9 @@ export const projects = [
     {
         id: 7,
         title: "Dar Al-Nukhbah Perfumes",
-        description: "An elegant e-commerce web platform showcasing luxury Arabic and French perfumes, premium Oud, and musk. Built with a rich gold-themed responsive UI, interactive shopping catalog, and smooth animations.",
+        description: "An Arabic storefront for browsing perfumes, oud, and musk. The catalog and product pages adapt to desktop and mobile screens.",
         tags: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion"],
-        category: "Front-End",
+        category: "Front and Backend (Full Stack)",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Dar-Al-Nukhbah",
         liveUrl: "https://dar-al-nukhbah.vercel.app/",
         image: imgDarAlNukhbah
@@ -72,9 +74,9 @@ export const projects = [
     {
         id: 1,
         title: "ASL Brand E-Commerce",
-        description: "A full-stack e-commerce web platform featuring a dynamic product catalog with multi-variant selection, order management via Google Sheets integration, and robust form validation using TypeScript & Zod.",
+        description: "A clothing store with product variants, a checkout form validated with Zod, and orders recorded in Google Sheets.",
         tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Zod", "Google APIs"],
-        category: "Front-End",
+        category: "Front and Backend (Full Stack)",
         githubUrl: "https://github.com/IbrahimAlBatrawshy",
         liveUrl: "https://www.assl.store/",
         image: imgAsl
@@ -82,9 +84,9 @@ export const projects = [
     {
         id: 2,
         title: "Horas – AI Exam Proctoring System",
-        description: "Graduation project: an AI-powered online exam proctoring system with real-time webcam monitoring, role-based dashboards for admins/examiners/students, and automated exam parsing via Gemini AI.",
+        description: "My graduation project uses live webcam monitoring during online exams. It has separate dashboards for students, examiners, and admins, and uses Gemini to parse exams.",
         tags: ["React 18", "Vite", "Tailwind CSS", "FastAPI", "WebSockets", "Gemini API"],
-        category: "Front-End",
+        category: "Front and Backend (Full Stack)",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Horas",
         liveUrl: "#",
         image: imgGradProject
@@ -92,9 +94,9 @@ export const projects = [
     {
         id: 3,
         title: "Movie Explorer App",
-        description: "A React web app for browsing and discovering movies using the TMDB API, with client-side routing, real-time data fetching, and personalized Favorites & Watch Later lists.",
+        description: "A React app for browsing movies from TMDB and saving titles to Favorites or Watch Later.",
         tags: ["React 19", "Vite", "TMDB API", "React Router v7", "Bootstrap 5"],
-        category: "Front-End",
+        category: "Front and Backend (Full Stack)",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/MoiveusingReactITI",
         liveUrl: "#",
         image: imgMovieApp
@@ -102,7 +104,7 @@ export const projects = [
     {
         id: 4,
         title: "HiddenTreasures – DEPI",
-        description: "A Flutter mobile app to discover hidden locations and gems, featuring secure Firebase authentication, offline state persistence with HydratedBloc, and geolocation-based route drawing via Google Maps API.",
+        description: "A Flutter app for finding places and getting directions with Google Maps. It uses Firebase for sign-in and HydratedBloc to keep app state between sessions.",
         tags: ["Flutter", "Firebase", "BLoC", "HydratedBloc", "Google Maps API"],
         category: "Flutter",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Hidden-Treasures",
@@ -112,7 +114,7 @@ export const projects = [
     {
         id: 5,
         title: "Online Education App",
-        description: "A Flutter-based mobile learning platform with real-time data sync and secure user authentication powered by PocketBase, delivering efficient content management.",
+        description: "A Flutter learning app with PocketBase sign-in and course content that syncs in real time.",
         tags: ["Flutter", "Dart", "PocketBase", "Mobile", "Education"],
         category: "Flutter",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Education-App",
@@ -122,7 +124,7 @@ export const projects = [
     {
         id: 6,
         title: "ISUPPLY – E-Commerce Mobile App",
-        description: "A Flutter mobile app providing a seamless shopping experience across Android and iOS, with robust REST API integration for product browsing and order management.",
+        description: "A Flutter shopping app for Android and iOS that uses a REST API to load products and manage orders.",
         tags: ["Flutter", "Dart", "REST APIs", "Mobile", "B2B"],
         category: "Flutter",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/ISUPPLY",
@@ -137,14 +139,14 @@ export const experience = [
         role: "Frontend Development Trainee",
         company: "Information Technology Institute (ITI)",
         duration: "08/2025 – 09/2025",
-        description: "Engineered responsive SPAs using React.js, Hooks, and Tailwind CSS with a mobile-first design approach. Optimized web performance and ensured cross-browser compatibility through clean code and modern CSS frameworks like Bootstrap."
+        description: "Built responsive single-page apps with React and Hooks. Used Tailwind CSS and Bootstrap and checked layouts across screen sizes and browsers."
     },
     {
         id: 2,
         role: "Cross-Platform Mobile App Developer",
         company: "DEPI — Digital Egypt Pioneers Initiative",
         duration: "07/2025 – 12/2025",
-        description: "Architected and maintained a production-ready mobile application using Flutter & Dart, ensuring high performance on both Android & iOS. Implemented robust state management using Bloc/Cubit, integrated secure Firebase authentication, real-time data synchronization, and collaborated on intuitive UI/UX delivery."
+        description: "Worked on a cross-platform app using Flutter and Dart. Managed app state with Bloc and Cubit, integrated Firebase sign-in, and worked on real-time data sync."
     }
 ];
 
@@ -154,6 +156,6 @@ export const education = [
         degree: "Bachelor of Computer Science",
         institution: "Future Academy – Higher Future Institute For Specialized Technological Studies (Cairo, Egypt)",
         duration: "10/2022 – 06/2026",
-        description: "Studying core software engineering principles, algorithms, data structures, and advanced mobile/web development. Completed a graduation project (Horas) involving real-world AI and web technologies."
+        description: "Graduation grade: Very good. Graduation project: Horas."
     }
 ];
