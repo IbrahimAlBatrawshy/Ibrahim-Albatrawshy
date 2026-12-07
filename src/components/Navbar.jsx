@@ -14,7 +14,7 @@ const navLinks = [
     ['Contact', '#contact'],
 ];
 
-export default function Navbar() {
+export default function Navbar({ homePath = '' }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const menuButton = useRef(null);
 
@@ -28,7 +28,7 @@ export default function Navbar() {
     return (
         <header className="site-header" onKeyDown={closeOnEscape}>
             <div className="shell nav-inner">
-                <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}>
+                <a className="wordmark" href={`${homePath}#home`} onClick={() => setMenuOpen(false)}>
                     <span className="wordmark-icon" aria-hidden="true">IA</span>
                     {personalInfo.name}
                 </a>
@@ -48,7 +48,7 @@ export default function Navbar() {
                 </div>
                 <nav aria-label="Main navigation" id="site-navigation" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>
                     {navLinks.map(([label, href]) => (
-                        <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+                        <a key={href} href={`${homePath}${href}`} onClick={() => setMenuOpen(false)}>{label}</a>
                     ))}
                     <a className="cv-link" href={cvUrl} target="_blank" rel="noreferrer">
                         View CV <HiArrowUpRight aria-hidden="true" />

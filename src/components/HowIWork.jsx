@@ -19,7 +19,7 @@ export default function HowIWork() {
     return (
         <section id="how-i-work" className="section shell split-section lined-section">
             <h2>How I <em>work</em></h2>
-            <div className="process-list">
+            <div className="process-list section-panel">
                 {steps.map(step => (
                     <details key={step.title}>
                         <summary>{step.title}<HiPlus aria-hidden="true" /></summary>

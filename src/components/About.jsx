@@ -5,7 +5,7 @@ export default function About() {
         <section id="about" className="section about-section">
             <div className="shell split-section">
                 <h2>About <em>me</em></h2>
-                <div>
+                <div className="section-panel">
                     <p className="about-intro">{personalInfo.about}</p>
                     <h3 className="eyebrow education-label">Education</h3>
                     {education.map(item => (

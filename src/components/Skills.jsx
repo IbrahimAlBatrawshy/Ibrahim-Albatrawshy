@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react';
 import { skills } from '../data';
 
-const categories = ['Mobile', 'Web Development', 'Languages', 'State Management', 'Tools & Backend'];
+const categories = ['Mobile', 'Web Development', 'Desktop & Data', 'Languages', 'State Management', 'Tools & Backend'];
 
 export default function Skills() {
     const [category, setCategory] = useState(categories[0]);
@@ -9,7 +9,7 @@ export default function Skills() {
     return (
         <section id="skills" className="section shell split-section lined-section">
             <h2>Toolbox</h2>
-            <div>
+            <div className="section-panel">
                 <div className="filters skills-filters" role="group" aria-label="Filter skills">
                     {categories.map(item => (
                         <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>

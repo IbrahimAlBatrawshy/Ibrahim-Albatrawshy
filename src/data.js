@@ -1,18 +1,17 @@
-import { FaGithub, FaLinkedin, FaEnvelope, FaCss3Alt, FaReact, FaNodeJs, FaHtml5, FaJava } from 'react-icons/fa';
-import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma, SiFastapi, SiPython, SiCplusplus } from 'react-icons/si';
+import { FaGithub, FaLinkedin, FaEnvelope, FaCss3Alt, FaReact, FaNodeJs, FaHtml5, FaJava, FaCode, FaDatabase, FaDesktop, FaCheckCircle } from 'react-icons/fa';
+import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma, SiFastapi, SiPython, SiCplusplus, SiSharp, SiDotnet } from 'react-icons/si';
 
 import imgHiddenTres from './assets/Hidden tres.png';
 import imgGradProject from './assets/Horas.png';
 import imgMovieApp from './assets/escanorhub.png';
 import imgEducationApp from './assets/learning.png';
 import imgAsl from './assets/asl.png';
-import imgIsupply from './assets/pro1.png';
-import imgDarAlNukhbah from './assets/1.png';
+import imgStoreManagement from './assets/systemstore-dashboard.png';
 
 export const personalInfo = {
     name: "Ibrahim Al-Batrawshy",
     role: "Software Engineer | Flutter & React",
-    tagline: "I build mobile apps with Flutter and websites with React. My work includes online shops, learning apps, and an exam proctoring tool.",
+    tagline: "I build mobile apps with Flutter, websites with React, and Windows desktop software. My projects include a retail POS system, online shops, and learning apps.",
     about: "I'm a junior software engineer with training in React at ITI and Flutter at DEPI. I've worked on responsive interfaces, Firebase sign-in, and apps that keep their state between sessions.",
     socials: [
         { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimalbatrawshy/" },
@@ -27,6 +26,7 @@ export const skills = {
         { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
         { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
         { name: "Python", icon: SiPython, color: "text-yellow-300" },
+        { name: "C#", icon: SiSharp, color: "text-purple-400" },
         { name: "C++", icon: SiCplusplus, color: "text-blue-400" },
         { name: "Java", icon: FaJava, color: "text-red-500" }
     ],
@@ -48,6 +48,14 @@ export const skills = {
         { name: "CSS3", icon: FaCss3Alt, color: "text-blue-500" },
         { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-teal-400" }
     ],
+    "Desktop & Data": [
+        { name: ".NET 10", icon: SiDotnet, color: "text-purple-400" },
+        { name: "WPF / XAML", icon: FaDesktop, color: "text-blue-400" },
+        { name: "MVVM", icon: FaCode, color: "text-blue-400" },
+        { name: "EF Core", icon: SiDotnet, color: "text-purple-400" },
+        { name: "SQL Server", icon: FaDatabase, color: "text-emerald-400" },
+        { name: "xUnit", icon: FaCheckCircle, color: "text-green-400" }
+    ],
     "Tools & Backend": [
         { name: "Firebase", icon: SiFirebase, color: "text-amber-500" },
         { name: "FastAPI", icon: SiFastapi, color: "text-emerald-400" },
@@ -62,14 +70,26 @@ export const skills = {
 
 export const projects = [
     {
-        id: 7,
-        title: "Dar Al-Nukhbah Perfumes",
-        description: "An Arabic storefront for browsing perfumes, oud, and musk. The catalog and product pages adapt to desktop and mobile screens.",
-        tags: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        id: 2,
+        slug: "horas",
+        title: "Horas – AI Exam Proctoring System",
+        description: "A team graduation project for online exams. Students take proctored assessments, and instructors review scores, alerts, and session reports.",
+        tags: ["React 18", "Vite", "Tailwind CSS", "FastAPI", "WebSockets", "Gemini API"],
         category: "Front and Backend (Full Stack)",
-        githubUrl: "https://github.com/IbrahimAlBatrawshy/Dar-Al-Nukhbah",
-        liveUrl: "https://dar-al-nukhbah.vercel.app/",
-        image: imgDarAlNukhbah
+        githubUrl: "https://github.com/Ali-Islam111/Horas",
+        liveUrl: "#",
+        image: imgGradProject
+    },
+    {
+        id: 6,
+        slug: "systemstore",
+        title: "SystemStore – Store Management",
+        description: "A bilingual Windows POS and inventory app for supermarkets. It supports barcode checkout, purchase receipts, customer credit, returns, and end-of-shift cash reconciliation.",
+        tags: ["C#", ".NET 10", "WPF / XAML", "MVVM", "EF Core", "SQL Server", "xUnit"],
+        category: "Desktop",
+        githubUrl: "https://github.com/ibrahimalbatrawshy-web/StoreSystem",
+        image: imgStoreManagement,
+        imageAlt: "SystemStore's Arabic dashboard showing sales, stock levels, and recent invoices"
     },
     {
         id: 1,
@@ -82,14 +102,15 @@ export const projects = [
         image: imgAsl
     },
     {
-        id: 2,
-        title: "Horas – AI Exam Proctoring System",
-        description: "My graduation project uses live webcam monitoring during online exams. It has separate dashboards for students, examiners, and admins, and uses Gemini to parse exams.",
-        tags: ["React 18", "Vite", "Tailwind CSS", "FastAPI", "WebSockets", "Gemini API"],
-        category: "Front and Backend (Full Stack)",
-        githubUrl: "https://github.com/IbrahimAlBatrawshy/Horas",
-        liveUrl: "#",
-        image: imgGradProject
+        id: 4,
+        slug: "hidden-treasures",
+        title: "Hidden Treasures – DEPI",
+        description: "A Flutter travel app for discovering lesser-known places and local services in Egypt, browsing them on a map, and getting directions.",
+        tags: ["Flutter", "Dart", "Firebase Auth", "BLoC", "HydratedBloc", "Google Maps API"],
+        category: "Flutter",
+        githubUrl: "https://github.com/IbrahimAlBatrawshy/Hidden-Treasures",
+        image: imgHiddenTres,
+        imageAlt: "Hidden Treasures mobile app showing its splash screen and onboarding steps"
     },
     {
         id: 3,
@@ -102,16 +123,6 @@ export const projects = [
         image: imgMovieApp
     },
     {
-        id: 4,
-        title: "HiddenTreasures – DEPI",
-        description: "A Flutter app for finding places and getting directions with Google Maps. It uses Firebase for sign-in and HydratedBloc to keep app state between sessions.",
-        tags: ["Flutter", "Firebase", "BLoC", "HydratedBloc", "Google Maps API"],
-        category: "Flutter",
-        githubUrl: "https://github.com/IbrahimAlBatrawshy/Hidden-Treasures",
-        liveUrl: "#",
-        image: imgHiddenTres
-    },
-    {
         id: 5,
         title: "Online Education App",
         description: "A Flutter learning app with PocketBase sign-in and course content that syncs in real time.",
@@ -120,16 +131,6 @@ export const projects = [
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Education-App",
         liveUrl: "#",
         image: imgEducationApp
-    },
-    {
-        id: 6,
-        title: "ISUPPLY – E-Commerce Mobile App",
-        description: "A Flutter shopping app for Android and iOS that uses a REST API to load products and manage orders.",
-        tags: ["Flutter", "Dart", "REST APIs", "Mobile", "B2B"],
-        category: "Flutter",
-        githubUrl: "https://github.com/IbrahimAlBatrawshy/ISUPPLY",
-        liveUrl: "#",
-        image: imgIsupply
     }
 ];
 
