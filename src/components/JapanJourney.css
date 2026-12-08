@@ -1,4 +1,6 @@
 .japan-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--scene-surface);
   --water-rim: #8ac4a9a0;
   --water-light: #e1f8e6b8;
@@ -29,14 +31,15 @@
   position: sticky;
   z-index: 0;
   top: 0;
+  align-self: start;
   height: 100vh;
   height: 100svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
   overflow: hidden;
   pointer-events: none;
   background: var(--scene-surface);
 }
+
+.journey-scene, .journey-chapters { grid-area: 1 / 1; }
 
 .journey-camera, .journey-frame, .journey-grade {
   position: absolute;
