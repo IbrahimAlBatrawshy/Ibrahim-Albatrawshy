@@ -2,11 +2,7 @@
 import { useEffect } from 'react';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
-import About from './components/About';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
-import HowIWork from './components/HowIWork';
-import Contact from './components/Contact';
+import JapanJourney from './components/JapanJourney';
 import Footer from './components/Footer';
 import CursorPanda from './components/CursorPanda';
 import WaterTransition from './components/WaterTransition';
@@ -22,16 +18,15 @@ export default function App() {
     const details = project && projectDetails[project.slug];
 
     useEffect(() => {
-        if (!details && window.location.hash === '#projects-title') {
-            document.getElementById('projects-title')?.scrollIntoView({ behavior: 'instant' });
-        }
+        const target = window.location.hash.slice(1);
+        if (!details && target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
     }, [details]);
 
     return (
         <>
             <a className="skip-link" href="#main-content">Skip to content</a>
             <Navbar homePath={details ? './' : ''} />
-            <main id="main-content" tabIndex={-1}>
+            <main id="main-content" className={details ? undefined : 'home-scenes'} tabIndex={-1}>
                 {details ? <ProjectDetails project={project} details={details} /> : (
                     <>
                         <Hero />
@@ -39,14 +34,7 @@ export default function App() {
                             <WaterTransition />
                             <Projects />
                         </div>
-                        <div className="landscape-section landscape-peach">
-                            <div className="landscape-view" aria-hidden="true" />
-                            <About />
-                            <Experience />
-                            <Skills />
-                            <HowIWork />
-                            <Contact />
-                        </div>
+                        <JapanJourney />
                     </>
                 )}
             </main>

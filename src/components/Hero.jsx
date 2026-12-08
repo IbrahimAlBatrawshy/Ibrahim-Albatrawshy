@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { HiArrowDown, HiArrowUpRight } from 'react-icons/hi2';
 import { personalInfo } from '../data';
 import forest from '../assets/forest-background.webp';
+import forestMobile from '../assets/forest-mobile.webp';
 import forestLoop from '../assets/forest-loop.mp4';
-import portrait from '../assets/profile-portrait.jpeg';
-import sleepingKoala from '../assets/sleeping-koala.webp';
+import portrait from '../assets/hero-portrait-cutout.webp';
+import portraitMobile from '../assets/hero-portrait-cutout-mobile.webp';
+import { desktopEffectsQuery, reducedMotionQuery } from '../motion';
 import HeroRain from './HeroRain';
 
 export default function Hero() {
@@ -14,23 +16,37 @@ export default function Hero() {
     const video = useRef(null);
     const actions = useRef(null);
     const socials = useRef(null);
-    const [allowsMotion, setAllowsMotion] = useState(() => matchMedia('(prefers-reduced-motion: no-preference)').matches);
+    const [allowsMotion, setAllowsMotion] = useState(() => !matchMedia(reducedMotionQuery).matches);
+    const [desktopEffects, setDesktopEffects] = useState(() => matchMedia(desktopEffectsQuery).matches);
     const [videoFailed, setVideoFailed] = useState(false);
-    const showVideo = allowsMotion && !videoFailed;
+    const showVideo = allowsMotion && desktopEffects && !videoFailed;
 
     useEffect(() => {
+        const motion = matchMedia(reducedMotionQuery);
+        const desktop = matchMedia(desktopEffectsQuery);
+        const updatePreferences = () => {
+            setAllowsMotion(!motion.matches);
+            setDesktopEffects(desktop.matches);
+        };
+        motion.addEventListener('change', updatePreferences);
+        desktop.addEventListener('change', updatePreferences);
+        return () => {
+            motion.removeEventListener('change', updatePreferences);
+            desktop.removeEventListener('change', updatePreferences);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!allowsMotion || !desktopEffects) return;
+
         const root = stage.current;
         const scene = landscape.current;
         const glassElements = [actions.current, socials.current];
         const transparency = matchMedia('(prefers-reduced-transparency: reduce)');
-        const motion = matchMedia('(prefers-reduced-motion: no-preference)');
         let instance;
         let loading = false;
+        let visible = false;
         let disposed = false;
-
-        function updateMotion() {
-            setAllowsMotion(motion.matches);
-        }
 
         function stopGlass() {
             root.removeAttribute('data-webgl-glass');
@@ -39,7 +55,7 @@ export default function Hero() {
         }
 
         async function updateGlass() {
-            if (transparency.matches) {
+            if (!visible || transparency.matches) {
                 stopGlass();
                 return;
             }
@@ -51,7 +67,7 @@ export default function Hero() {
                     import('../vendor/liquidglass.mjs'),
                     scene.decode(),
                 ]);
-                if (disposed || transparency.matches) return;
+                if (disposed || !visible || transparency.matches) return;
 
                 const glass = await LiquidGlass.init({
                     root,
@@ -69,7 +85,7 @@ export default function Hero() {
                         shadowOpacity: 0.26,
                     },
                 });
-                if (disposed || transparency.matches) glass.destroy();
+                if (disposed || !visible || transparency.matches) glass.destroy();
                 else {
                     instance = glass;
                     root.setAttribute('data-webgl-glass', '');
@@ -81,17 +97,20 @@ export default function Hero() {
             }
         }
 
-        updateGlass();
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.intersectionRatio >= 0.12;
+            updateGlass();
+        }, { threshold: 0.12 });
+        observer.observe(root);
         transparency.addEventListener('change', updateGlass);
-        motion.addEventListener('change', updateMotion);
 
         return () => {
             disposed = true;
+            observer.disconnect();
             stopGlass();
             transparency.removeEventListener('change', updateGlass);
-            motion.removeEventListener('change', updateMotion);
         };
-    }, []);
+    }, [allowsMotion, desktopEffects]);
 
     useEffect(() => {
         if (!showVideo) return;
@@ -108,7 +127,10 @@ export default function Hero() {
     return (
         <section id="home" className="hero">
             <div className="hero-layout" ref={stage}>
-                <img ref={landscape} className="hero-scene" src={forest} alt="" width="1672" height="941" fetchPriority="high" />
+                <picture className="hero-background">
+                    <source media="(max-width: 768px)" srcSet={forestMobile} />
+                    <img ref={landscape} className="hero-scene" src={forest} alt="" width="1672" height="941" fetchPriority="high" />
+                </picture>
                 {showVideo && (
                     <video
                         ref={video}
@@ -125,13 +147,14 @@ export default function Hero() {
                     />
                 )}
                 <div className="hero-shade" aria-hidden="true" />
-                {allowsMotion && <HeroRain />}
                 <div className="hero-figure">
-                    <div className="portrait">
-                        <img src={portrait} alt={personalInfo.name} width="1200" height="1600" fetchPriority="high" />
-                    </div>
-                    <img className="portrait-koala" src={sleepingKoala} alt="" width="492" height="170" decoding="async" />
+                    <picture className="hero-portrait">
+                        <source media="(max-width: 768px)" srcSet={portraitMobile} />
+                        <img src={portrait} alt={personalInfo.name} width="960" height="1280" fetchPriority="high" />
+                    </picture>
                 </div>
+                {allowsMotion && <HeroRain lightweight={!desktopEffects} />}
+                <div className="hero-haze" aria-hidden="true" />
                 <div className="hero-copy">
                     <p className="eyebrow hero-role">Software engineer</p>
                     <h1>{firstName} <span>{lastName}</span></h1>

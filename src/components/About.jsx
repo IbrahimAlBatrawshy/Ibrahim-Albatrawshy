@@ -2,7 +2,7 @@
 
 export default function About() {
     return (
-        <section id="about" className="section about-section">
+        <section className="section about-section">
             <div className="shell split-section">
                 <h2>About <em>me</em></h2>
                 <div className="section-panel">

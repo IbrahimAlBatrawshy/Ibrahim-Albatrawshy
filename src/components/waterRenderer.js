@@ -1,4 +1,4 @@
-export const dropFallSeconds = 0.68;
+import { dropFallSeconds } from '../motion';
 
 const vertexSource = `
   attribute vec2 position;
@@ -23,27 +23,29 @@ const fragmentSource = `
   vec2 ripple(vec2 point, vec2 origin, float radius, float decay) {
     vec2 p = (point - origin) * vec2(1.0, 2.2);
     float angle = atan(p.y, p.x + 0.0001);
-    float distance = length(p) + 0.013 * sin(angle * 5.0 + radius * 10.0);
+    float distance = length(p) + 0.008 * sin(angle * 5.0 + radius * 5.0) + 0.004 * sin(angle * 9.0 - radius * 3.0);
     float behind = radius - distance;
-    float envelope = exp(-abs(behind - 0.13) * 8.0) * smoothstep(-0.045, 0.028, behind) * decay;
-    float phase = behind * 54.0 + sin(angle * 3.0) * 0.24;
-    return vec2(cos(phase), sin(phase)) * envelope;
+    float envelope = exp(-max(behind, 0.0) * 10.0) * smoothstep(-0.026, 0.024, behind) * decay;
+    float phase = behind * (61.0 - 9.0 * smoothstep(0.0, 0.48, behind));
+    float glint = 0.58 + 0.29 * cos(angle - 0.9) + 0.13 * sin(3.0 * angle + radius * 4.0);
+    return vec2(sin(phase), cos(phase) * glint) * envelope;
   }
 
   void main() {
     vec2 impact = vec2(0.5, impactY);
     float time = max(age - ${dropFallSeconds}, 0.0);
-    float splash = step(${dropFallSeconds}, age) * (1.0 - smoothstep(2.0, 4.8, time));
-    vec2 initial = ripple(uv, impact, 0.036 + 0.58 * time, splash);
+    float splash = smoothstep(0.0, 0.09, time) * exp(-0.66 * time) * (1.0 - smoothstep(2.4, 3.6, time));
+    float front = 0.025 + 0.48 * time + 0.10 * (1.0 - exp(-2.0 * time));
+    vec2 initial = ripple(uv, impact, front, splash);
 
     vec2 moving = vec2(0.5 + 0.10 * sin(scrollProgress * 5.3), mix(impactY, 0.84, scrollProgress));
     float flow = smoothstep(0.0, 0.09, scrollProgress) * (1.0 - smoothstep(0.94, 1.0, scrollProgress));
-    vec2 trailing = ripple(uv, moving, 0.43 + 0.58 * scrollProgress, flow * 0.86);
+    vec2 trailing = ripple(uv, moving, 0.35 + 0.64 * scrollProgress, flow * 0.47);
     vec2 wave = initial + trailing;
     vec2 direction = normalize(uv - mix(impact, moving, flow) + vec2(0.0001));
-    vec2 sampleUV = clamp(uv + direction * vec2(0.014, 0.011) * wave.x, 0.002, 0.998);
+    vec2 sampleUV = clamp(uv + direction * vec2(0.022, 0.016) * wave.x, 0.002, 0.998);
     vec3 color = texture2D(blossoms, cropOrigin + sampleUV * cropSize).rgb;
-    float highlight = pow(max(wave.y, 0.0), 2.0) * 0.58;
+    float highlight = pow(max(wave.y, 0.0), 2.0) * 0.53;
     color = mix(color, vec3(0.87, 0.99, 0.95), clamp(highlight, 0.0, 0.62));
     color -= max(-wave.x, 0.0) * vec3(0.12, 0.10, 0.09);
     gl_FragColor = vec4(color, 1.0);

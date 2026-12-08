@@ -17,7 +17,7 @@ const steps = [
 
 export default function HowIWork() {
     return (
-        <section id="how-i-work" className="section shell split-section lined-section">
+        <section className="section shell split-section">
             <h2>How I <em>work</em></h2>
             <div className="process-list section-panel">
                 {steps.map(step => (

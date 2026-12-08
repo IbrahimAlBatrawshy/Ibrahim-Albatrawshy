@@ -1,23 +1,19 @@
 ﻿<!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <meta name="theme-color" content="#f1f4ec" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#111c17" />
     <script>
-      const root = document.documentElement;
-      let themePreference;
       try {
-        themePreference = localStorage.getItem('portfolio-theme');
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f1f4ec';
+        }
       } catch {
-        // The site can still follow the system theme if storage is unavailable.
+        // The dark theme is already set if storage is unavailable.
       }
-      if (themePreference === 'light' || themePreference === 'dark') {
-        root.dataset.themePreference = themePreference;
-      }
-      root.dataset.theme = root.dataset.themePreference ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     </script>
     <title>Ibrahim Al-Batrawshy | Flutter &amp; React Developer</title>
     <meta name="description" content="Ibrahim Al-Batrawshy's portfolio. Flutter apps, React websites, and the projects behind them." />

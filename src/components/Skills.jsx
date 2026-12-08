@@ -7,7 +7,7 @@ export default function Skills() {
     const [category, setCategory] = useState(categories[0]);
 
     return (
-        <section id="skills" className="section shell split-section lined-section">
+        <section className="section shell split-section">
             <h2>Toolbox</h2>
             <div className="section-panel">
                 <div className="filters skills-filters" role="group" aria-label="Filter skills">

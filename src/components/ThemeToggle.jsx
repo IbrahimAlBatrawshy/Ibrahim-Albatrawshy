@@ -2,19 +2,9 @@ import { useEffect, useState } from 'react';
 import { HiMoon, HiSun } from 'react-icons/hi2';
 
 export default function ThemeToggle() {
-    const [preference, setPreference] = useState(() => document.documentElement.dataset.themePreference);
-    const [systemDark, setSystemDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
-    const theme = preference ?? (systemDark ? 'dark' : 'light');
+    const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
     const isDark = theme === 'dark';
     const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-
-    useEffect(() => {
-        const media = matchMedia('(prefers-color-scheme: dark)');
-        const updateSystemTheme = () => setSystemDark(media.matches);
-        media.addEventListener('change', updateSystemTheme);
-        updateSystemTheme();
-        return () => media.removeEventListener('change', updateSystemTheme);
-    }, []);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -24,7 +14,7 @@ export default function ThemeToggle() {
 
     function toggleTheme() {
         const nextTheme = isDark ? 'light' : 'dark';
-        setPreference(nextTheme);
+        setTheme(nextTheme);
         try {
             localStorage.setItem('portfolio-theme', nextTheme);
         } catch {

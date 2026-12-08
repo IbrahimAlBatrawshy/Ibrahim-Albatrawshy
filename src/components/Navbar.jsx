@@ -1,9 +1,8 @@
 ﻿import { useRef, useState } from 'react';
 import { HiArrowUpRight, HiBars3, HiXMark } from 'react-icons/hi2';
 import { personalInfo } from '../data';
+import cvUrl from '../assets/Ibrahim_Albatrawshy_Resum.pdf?url';
 import ThemeToggle from './ThemeToggle';
-
-const cvUrl = 'https://drive.google.com/file/d/1bi4CvnFfKniCsT7J8Au0f5F0VWgRNqeI/view?usp=drive_link';
 
 const navLinks = [
     ['Projects', '#projects'],

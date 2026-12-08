@@ -2,7 +2,7 @@
 
 export default function Experience() {
     return (
-        <section id="experience" className="section shell split-section">
+        <section className="section shell split-section">
             <h2>Experience</h2>
             <div className="experience-list section-panel">
                 {experience.map(item => (

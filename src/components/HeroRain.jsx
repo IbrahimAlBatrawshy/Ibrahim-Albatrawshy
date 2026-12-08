@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export default function HeroRain() {
+export default function HeroRain({ lightweight }) {
     const canvas = useRef(null);
 
     useEffect(() => {
@@ -17,13 +17,14 @@ export default function HeroRain() {
         function resize() {
             width = surface.clientWidth;
             height = surface.clientHeight;
-            const scale = Math.min(window.devicePixelRatio || 1, 1.3, 1600 / Math.max(1, width));
+            const scale = lightweight ? 0.8 : Math.min(window.devicePixelRatio || 1, 1.3, 1600 / Math.max(1, width));
             surface.width = Math.round(width * scale);
             surface.height = Math.round(height * scale);
             context.setTransform(scale, 0, 0, scale, 0, 0);
             context.strokeStyle = '#d5ecdf';
             context.lineCap = 'round';
-            drops = Array.from({ length: Math.min(190, Math.round(width * height / 5700)) }, () => ({
+            const density = lightweight ? 11000 : 5700;
+            drops = Array.from({ length: Math.min(190, Math.round(width * height / density)) }, () => ({
                 x: Math.random() * (width + 80),
                 y: Math.random() * height,
                 depth: Math.random(),
@@ -31,7 +32,10 @@ export default function HeroRain() {
         }
 
         function draw(time) {
-            const elapsed = previousTime ? Math.min(time - previousTime, 34) : 16;
+            frame = requestAnimationFrame(draw);
+            if (lightweight && previousTime && time - previousTime < 31) return;
+
+            const elapsed = previousTime ? Math.min(time - previousTime, 50) : 16;
             previousTime = time;
             context.clearRect(0, 0, width, height);
 
@@ -52,7 +56,6 @@ export default function HeroRain() {
                 context.lineTo(drop.x + length * 0.20, drop.y - length);
                 context.stroke();
             }
-            frame = requestAnimationFrame(draw);
         }
 
         const size = new ResizeObserver(resize);
@@ -74,7 +77,7 @@ export default function HeroRain() {
             size.disconnect();
             visibility.disconnect();
         };
-    }, []);
+    }, [lightweight]);
 
     return <canvas ref={canvas} className="hero-rain" data-dynamic="" aria-hidden="true" />;
 }

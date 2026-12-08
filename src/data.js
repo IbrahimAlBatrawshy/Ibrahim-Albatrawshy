@@ -1,11 +1,11 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaCss3Alt, FaReact, FaNodeJs, FaHtml5, FaJava, FaCode, FaDatabase, FaDesktop, FaCheckCircle } from 'react-icons/fa';
 import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma, SiFastapi, SiPython, SiCplusplus, SiSharp, SiDotnet } from 'react-icons/si';
 
-import imgHiddenTres from './assets/Hidden tres.png';
-import imgGradProject from './assets/Horas.png';
-import imgMovieApp from './assets/escanorhub.png';
-import imgEducationApp from './assets/learning.png';
-import imgAsl from './assets/asl.png';
+import imgHiddenTres from './assets/hidden-treasures.webp';
+import imgGradProject from './assets/horas.webp';
+import imgMovieApp from './assets/escanorhub.webp';
+import imgEducationApp from './assets/learning.webp';
+import imgAsl from './assets/asl.webp';
 import imgStoreManagement from './assets/systemstore-dashboard.png';
 
 export const personalInfo = {
@@ -14,7 +14,7 @@ export const personalInfo = {
     tagline: "I build mobile apps with Flutter, websites with React, and Windows desktop software. My projects include a retail POS system, online shops, and learning apps.",
     about: "I'm a junior software engineer with training in React at ITI and Flutter at DEPI. I've worked on responsive interfaces, Firebase sign-in, and apps that keep their state between sessions.",
     socials: [
-        { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimalbatrawshy/" },
+        { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimal-batrawshy/" },
         { label: "GitHub", icon: FaGithub, url: "https://github.com/IbrahimAlBatrawshy" },
         { label: "Email", icon: FaEnvelope, url: "mailto:ibrahimalbatrawshy@gmail.com" }
     ]

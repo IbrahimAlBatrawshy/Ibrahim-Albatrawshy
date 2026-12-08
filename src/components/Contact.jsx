@@ -19,7 +19,7 @@ export default function Contact() {
     }
 
     return (
-        <section id="contact" className="section contact-section">
+        <section className="section contact-section">
             <div className="shell split-section">
                 <div>
                     <h2>Get in <em>touch</em></h2>
