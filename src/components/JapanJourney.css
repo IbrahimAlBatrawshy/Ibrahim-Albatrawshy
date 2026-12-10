@@ -172,6 +172,13 @@
   .journey-stop { align-content: end; padding: clamp(190px, 49svh, 430px) 16px 59px; }
 }
 
+@media (min-width: 900px) and (pointer: fine) {
+  .journey-content {
+    width: min(100%, 790px);
+    padding: clamp(36px, 4vw, 48px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .journey-camera { transform: none; }
   .journey-frame, .journey-frame[data-current] { transition: none; }
