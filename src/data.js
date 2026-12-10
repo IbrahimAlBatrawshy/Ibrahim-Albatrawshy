@@ -1,7 +1,8 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaCss3Alt, FaReact, FaNodeJs, FaHtml5, FaJava, FaCode, FaDatabase, FaDesktop, FaCheckCircle } from 'react-icons/fa';
 import { SiTailwindcss, SiFlutter, SiDart, SiFirebase, SiJavascript, SiGit, SiPostman, SiTypescript, SiNextdotjs, SiAndroid, SiFigma, SiFastapi, SiPython, SiCplusplus, SiSharp, SiDotnet } from 'react-icons/si';
 
-import imgHiddenTres from './assets/hidden-treasures.webp';
+import hiddenTreasuresExplore from './assets/hidden-treasures-redesign-explore.webp';
+import hiddenTreasuresEvents from './assets/hidden-treasures-redesign-events.webp';
 import imgGradProject from './assets/horas.webp';
 import imgMovieApp from './assets/escanorhub.webp';
 import imgEducationApp from './assets/learning.webp';
@@ -11,7 +12,7 @@ import imgStoreManagement from './assets/systemstore-dashboard.png';
 export const personalInfo = {
     name: "Ibrahim Al-Batrawshy",
     role: "Software Engineer | Flutter & React",
-    tagline: "I build mobile apps with Flutter, websites with React, and Windows desktop software. My projects include a retail POS system, online shops, and learning apps.",
+    tagline: "I build Flutter mobile apps, React websites, and Windows desktop software, including retail POS systems, online shops, and learning apps.",
     about: "I'm a junior software engineer with training in React at ITI and Flutter at DEPI. I've worked on responsive interfaces, Firebase sign-in, and apps that keep their state between sessions.",
     socials: [
         { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimal-batrawshy/" },
@@ -72,6 +73,7 @@ export const projects = [
     {
         id: 2,
         slug: "horas",
+        shortTitle: "Horas",
         title: "Horas – AI Exam Proctoring System",
         description: "A team graduation project for online exams. Students take proctored assessments, and instructors review scores, alerts, and session reports.",
         tags: ["React 18", "Vite", "Tailwind CSS", "FastAPI", "WebSockets", "Gemini API"],
@@ -83,6 +85,8 @@ export const projects = [
     {
         id: 6,
         slug: "systemstore",
+        device: "desktop",
+        shortTitle: "SystemStore",
         title: "SystemStore – Store Management",
         description: "A bilingual Windows POS and inventory app for supermarkets. It supports barcode checkout, purchase receipts, customer credit, returns, and end-of-shift cash reconciliation.",
         tags: ["C#", ".NET 10", "WPF / XAML", "MVVM", "EF Core", "SQL Server", "xUnit"],
@@ -93,6 +97,9 @@ export const projects = [
     },
     {
         id: 1,
+        slug: "asl",
+        device: "phone",
+        shortTitle: "ASL Brand",
         title: "ASL Brand E-Commerce",
         description: "A clothing store with product variants, a checkout form validated with Zod, and orders recorded in Google Sheets.",
         tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Zod", "Google APIs"],
@@ -104,16 +111,21 @@ export const projects = [
     {
         id: 4,
         slug: "hidden-treasures",
+        device: "iphone",
+        shortTitle: "Hidden Treasures",
         title: "Hidden Treasures – DEPI",
-        description: "A Flutter travel app for discovering lesser-known places and local services in Egypt, browsing them on a map, and getting directions.",
-        tags: ["Flutter", "Dart", "Firebase Auth", "BLoC", "HydratedBloc", "Google Maps API"],
+        description: "A Flutter travel guide with a redesigned discovery experience for stays, dining, events, and car rentals, plus maps and saved places.",
+        tags: ["Flutter", "Dart", "Material 3", "Hydrated BLoC"],
         category: "Flutter",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Hidden-Treasures",
-        image: imgHiddenTres,
-        imageAlt: "Hidden Treasures mobile app showing its splash screen and onboarding steps"
+        image: hiddenTreasuresExplore,
+        secondaryImage: hiddenTreasuresEvents,
+        imageAlt: "Redesigned Hidden Treasures home screen with Siwa oasis artwork, travel categories, and featured stays"
     },
     {
         id: 3,
+        slug: "movie-explorer",
+        shortTitle: "Movie Explorer",
         title: "Movie Explorer App",
         description: "A React app for browsing movies from TMDB and saving titles to Favorites or Watch Later.",
         tags: ["React 19", "Vite", "TMDB API", "React Router v7", "Bootstrap 5"],
@@ -124,6 +136,9 @@ export const projects = [
     },
     {
         id: 5,
+        slug: "online-education",
+        shortTitle: "Online Education",
+        device: "phone",
         title: "Online Education App",
         description: "A Flutter learning app with PocketBase sign-in and course content that syncs in real time.",
         tags: ["Flutter", "Dart", "PocketBase", "Mobile", "Education"],

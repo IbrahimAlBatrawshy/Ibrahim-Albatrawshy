@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { HiArrowLeft, HiArrowRight, HiArrowUpRight } from 'react-icons/hi2';
 import { projects } from '../data';
-import { reducedMotionQuery } from '../motion';
+import { desktopEffectsQuery, reducedMotionQuery } from '../motion';
 
 const filters = [
     { label: 'All', value: 'All' },
@@ -18,29 +18,50 @@ const categoryLabels = {
 
 const formatPosition = position => String(position).padStart(2, '0');
 
-function ProjectCover({ project }) {
-    const image = (
-        <img src={project.image} alt={project.imageAlt ?? (project.title + ' interface')} loading="lazy" decoding="async" />
+function tiltDevice(event) {
+    if (event.pointerType !== 'mouse' || !matchMedia(desktopEffectsQuery).matches || matchMedia(reducedMotionQuery).matches) return;
+    const stage = event.currentTarget;
+    const { left, top, width, height } = stage.getBoundingClientRect();
+    stage.style.setProperty('--device-tilt-x', `${(0.5 - (event.clientY - top) / height) * 10}deg`);
+    stage.style.setProperty('--device-tilt-y', `${((event.clientX - left) / width - 0.5) * 14}deg`);
+}
+
+function resetDeviceTilt(event) {
+    event.currentTarget.style.removeProperty('--device-tilt-x');
+    event.currentTarget.style.removeProperty('--device-tilt-y');
+}
+
+function ProjectCover({ project, active }) {
+    const device = project.device ?? 'laptop';
+    const Cover = project.slug && !project.video ? 'a' : 'div';
+    const link = Cover === 'a' ? {
+        href: '?project=' + project.slug,
+        'aria-label': 'Open details for ' + project.title,
+    } : {};
+    const preview = project.video ? (
+        <video src={project.video} poster={project.image} controls playsInline preload="none" aria-label={project.title} />
+    ) : (
+        <img src={project.image} alt={project.imageAlt ?? (project.title + ' interface')} loading={active ? 'eager' : 'lazy'} decoding="async" draggable="false" />
     );
-    if (!project.slug) return image;
 
     return (
-        <a className="project-cover-link" href={'?project=' + project.slug} aria-label={'Open details for ' + project.title}>
-            {image}
-        </a>
+        <Cover className="project-media" data-device={device} onPointerMove={active ? tiltDevice : undefined} onPointerLeave={resetDeviceTilt} {...link}>
+            {project.secondaryImage && (
+                <div className="iphone-mockup project-companion" aria-hidden="true">
+                    <img src={project.secondaryImage} alt="" loading={active ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+                </div>
+            )}
+            <div className="project-device">
+                <div className={device === 'iphone' ? 'iphone-mockup' : 'project-screen'}>{preview}</div>
+            </div>
+        </Cover>
     );
 }
 
 function ProjectSlide({ project, position, total, active }) {
     return (
         <article className="project" aria-roledescription="slide" aria-label={position + ' of ' + total} inert={!active}>
-            <div className="project-media" data-project={project.id}>
-                {project.video ? (
-                    <video src={project.video} poster={project.image} controls playsInline preload="none" aria-label={project.title} />
-                ) : (
-                    <ProjectCover project={project} />
-                )}
-            </div>
+            <ProjectCover project={project} active={active} />
             <div className="project-copy">
                 <p className="eyebrow">{categoryLabels[project.category]}</p>
                 <h3>{project.title}</h3>
@@ -79,14 +100,16 @@ function ProjectCarousel({ items }) {
         if (index < 0 || index > last) return;
         const carousel = track.current;
         carousel.scrollTo({
-            left: carousel.clientWidth * index,
+            left: carousel.children[index].offsetLeft - carousel.firstElementChild.offsetLeft,
             behavior: matchMedia(reducedMotionQuery).matches ? 'instant' : 'smooth',
         });
     }
 
     function handleScroll(event) {
-        const { scrollLeft, clientWidth } = event.currentTarget;
-        if (clientWidth) setCurrent(Math.max(0, Math.min(last, Math.round(scrollLeft / clientWidth))));
+        const { scrollLeft, children } = event.currentTarget;
+        if (last < 1) return;
+        const slideStep = children[1].offsetLeft - children[0].offsetLeft;
+        if (slideStep) setCurrent(Math.max(0, Math.min(last, Math.round(scrollLeft / slideStep))));
     }
 
     function handleKeyDown(event) {
@@ -104,18 +127,6 @@ function ProjectCarousel({ items }) {
                     <span className="project-position" aria-hidden="true">
                         <strong>{formatPosition(current + 1)}</strong> / {formatPosition(items.length)}
                     </span>
-                    <div className="project-pagination" role="group" aria-label="Jump to a project">
-                        {items.map((project, index) => (
-                            <button
-                                key={project.id}
-                                className="project-page"
-                                type="button"
-                                aria-label={'Show ' + project.title}
-                                aria-current={index === current ? 'true' : undefined}
-                                onClick={() => goTo(index)}
-                            />
-                        ))}
-                    </div>
                     <div className="project-arrows" role="group" aria-label="Carousel controls">
                         <button type="button" aria-label="Previous project" aria-disabled={current === 0} onClick={() => goTo(current - 1)}><HiArrowLeft aria-hidden="true" /></button>
                         <button type="button" aria-label="Next project" aria-disabled={current === last} onClick={() => goTo(current + 1)}><HiArrowRight aria-hidden="true" /></button>
@@ -123,11 +134,24 @@ function ProjectCarousel({ items }) {
                 </div>
             )}
             <p className="sr-only" aria-live="polite" aria-atomic="true">{current + 1} of {items.length}. {items[current].title}</p>
-            <div className="project-list" ref={track} role="group" aria-label="Project slides" tabIndex={last > 0 ? 0 : undefined} onScroll={handleScroll} onKeyDown={handleKeyDown}>
+            <div className="project-list" data-multiple={last > 0 || undefined} ref={track} role="group" aria-label="Project slides" tabIndex={last > 0 ? 0 : undefined} onScroll={handleScroll} onKeyDown={handleKeyDown}>
                 {items.map((project, index) => (
                     <ProjectSlide key={project.id} project={project} position={index + 1} total={items.length} active={index === current} />
                 ))}
             </div>
+            {last > 0 && (
+                <div className="project-pagination" role="group" aria-label="Jump to a project">
+                    {items.map((project, index) => (
+                        <button key={project.id} className="project-page" type="button"
+                            aria-label={'Show ' + project.title}
+                            aria-current={index === current ? 'true' : undefined}
+                            onClick={() => goTo(index)}>
+                            <span className="project-page-preview" aria-hidden="true"><img src={project.image} alt="" loading="lazy" decoding="async" /></span>
+                            <span>{project.shortTitle ?? project.title}</span>
+                        </button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
@@ -138,8 +162,11 @@ export default function Projects() {
 
     return (
         <section className="section shell projects-section" aria-labelledby="projects-title">
-            <div className="section-heading">
-                <h2 id="projects-title">Selected work</h2>
+            <div className="projects-heading">
+                <div>
+                    <h2 id="projects-title">Selected work</h2>
+                    <p>Mobile apps, websites, and Windows software.</p>
+                </div>
                 <div className="filters" role="group" aria-label="Filter projects">
                     {filters.map(({ label, value }) => (
                         <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>

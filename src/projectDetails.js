@@ -1,7 +1,65 @@
 import horasSettings from './assets/horas-exam-settings.webp';
 import horasQuestions from './assets/horas-exam-questions.webp';
+import hiddenTreasuresEvents from './assets/hidden-treasures-redesign-events.webp';
+import hiddenTreasuresRestaurants from './assets/hidden-treasures-redesign-dining.webp';
+import hiddenTreasuresSignIn from './assets/hidden-treasures-redesign-signin.webp';
+import hiddenTreasuresProfile from './assets/hidden-treasures-redesign-profile.webp';
+import hiddenTreasuresDetails from './assets/hidden-treasures-redesign-details.webp';
+import hiddenTreasuresSaved from './assets/hidden-treasures-redesign-saved.webp';
+import hiddenTreasuresPresentationUI from './assets/hidden-treasures-presentation-ui.jpg';
 
 export const projectDetails = {
+    asl: {
+        name: 'ASL Brand E-Commerce',
+        type: 'Web storefront',
+        heading: 'Online clothing store',
+        intro: 'The storefront lets shoppers browse clothing, choose a product variant, and submit an order through the checkout form.',
+        imageAlt: 'ASL Brand clothing storefront',
+        imageCaption: 'Storefront landing page',
+        workflow: [
+            ['Browse and choose', 'Shoppers browse products and select the variant they want to order.'],
+            ['Submit an order', 'The checkout form validates the submitted details. Accepted orders are recorded in Google Sheets.'],
+        ],
+        architecture: [
+            ['Storefront', 'Next.js, React, and Tailwind CSS power the catalog and checkout interface.'],
+            ['Order intake', 'Zod validates the checkout form, and Google APIs record the order in Sheets.'],
+        ],
+        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod', 'Google APIs'],
+    },
+    'movie-explorer': {
+        name: 'Movie Explorer App',
+        type: 'Web application',
+        heading: 'Movie discovery and watch lists',
+        intro: 'A React app for discovering movies from TMDB and keeping track of titles in Favorites or Watch Later.',
+        imageAlt: 'Movie Explorer browsing interface',
+        imageCaption: 'Movie Explorer home screen',
+        workflow: [
+            ['Explore movies', 'Browse titles from the TMDB catalog.'],
+            ['Save a title', 'Add a movie to Favorites or Watch Later for future reference.'],
+        ],
+        architecture: [
+            ['Web interface', 'React, React Router, and Bootstrap support the browsing interface.'],
+            ['Catalog', 'The TMDB API provides the movie data.'],
+        ],
+        stack: ['React', 'Vite', 'React Router', 'Bootstrap', 'TMDB API'],
+    },
+    'online-education': {
+        name: 'Online Education App',
+        type: 'Mobile application',
+        heading: 'Sign-in and live course content',
+        intro: 'A Flutter learning app with PocketBase sign-in and course content that syncs in real time.',
+        imageAlt: 'Online Education App interface',
+        imageCaption: 'Online Education App preview',
+        workflow: [
+            ['Sign in', 'Learners access the app through PocketBase sign-in.'],
+            ['Browse courses', 'Learners see course content as it syncs with the backend.'],
+        ],
+        architecture: [
+            ['Mobile interface', 'Flutter and Dart power the learning app.'],
+            ['Backend', 'PocketBase handles sign-in and course updates.'],
+        ],
+        stack: ['Flutter', 'Dart', 'PocketBase'],
+    },
     horas: {
         name: 'Horas',
         type: 'Team graduation project',
@@ -66,25 +124,41 @@ export const projectDetails = {
     'hidden-treasures': {
         name: 'Hidden Treasures',
         type: 'DEPI team graduation project',
-        heading: 'Discover lesser-known places in Egypt',
-        intro: 'Hidden Treasures is a Flutter app for visitors exploring Egypt. It brings lesser-known destinations and practical travel services into one place, so a visitor can go from finding somewhere to go to seeing where it is and how to get there.',
-        imageCaption: 'The app’s splash screen and onboarding',
+        heading: 'A redesigned travel discovery app',
+        intro: 'Hidden Treasures brings stays, dining, events, car rentals, and a map into one Flutter app. The redesign gives discovery, listing details, saved places, and account flows a consistent visual system.',
+        imageCaption: 'Explore screen captured from the redesigned Flutter app',
         workflow: [
-            ['Get started', 'The onboarding screens introduce the app’s purpose. Firebase Authentication handles sign-in.'],
-            ['Browse places and services', 'Travelers can explore destinations and local services such as restaurants, hotels, car rentals, and events.'],
-            ['See places on the map', 'The interactive map shows where places are, helping visitors connect their travel plans with the locations they want to visit.'],
-            ['Get directions', 'Google Maps supplies the map, and the app uses geolocation to draw a route to a selected place.'],
+            ['Explore by category', 'Open stays, dining, events, or car rentals from the home screen.'],
+            ['Narrow the results', 'Search by name or location. Hotel, event, and car catalogs also support a maximum price.'],
+            ['Open a listing', 'View the selected property, restaurant, event, or car in its details screen. Hotel details lead to room and date selection.'],
+            ['Save an option', 'Use the heart in a catalog or details page and find the listing in the Saved tab.'],
         ],
+        gallery: {
+            title: 'Inside the redesigned app',
+            images: [
+                { src: hiddenTreasuresDetails, caption: 'Hotel details', alt: 'Redesigned hotel details with the nightly rate and a button to pick a room and dates' },
+                { src: hiddenTreasuresEvents, caption: 'Events and ticket filters', alt: 'Redesigned events catalog with a search field, maximum ticket price, and event cards' },
+                { src: hiddenTreasuresRestaurants, caption: 'Dining catalog', alt: 'Redesigned dining catalog with search, prices, ratings, and favorite controls' },
+                { src: hiddenTreasuresSaved, caption: 'Saved places', alt: 'Saved places view showing a hotel bookmarked from its details page' },
+                { src: hiddenTreasuresSignIn, caption: 'Sign-in', alt: 'Redesigned sign-in screen with email, password, and Google sign-in options' },
+                { src: hiddenTreasuresProfile, caption: 'Profile', alt: 'Redesigned profile dashboard for account, notifications, settings, and help' },
+            ],
+            presentation: {
+                src: hiddenTreasuresPresentationUI,
+                alt: 'Hidden Treasures onboarding, sign-in, sign-up, and destination discovery screens',
+                caption: 'App interface from the DEPI graduation presentation',
+                url: 'https://www.linkedin.com/posts/ibrahimal-batrawshy_hidden-treasures-ugcPost-7403429791552434176-AHH5/',
+            },
+        },
         architecture: [
-            ['Mobile interface', 'Flutter and Dart power the onboarding, service browsing, and map screens in one mobile codebase.'],
-            ['Authentication', 'Firebase Authentication handles the account sign-in flow separately from map and browsing features.'],
-            ['Maps and location', 'Google Maps integration renders the interactive map. Geolocation provides the current position for the route flow.'],
-            ['State management', 'BLoC manages application state, and HydratedBloc persists state that needs to carry over when the app is reopened.'],
+            ['Flutter and Material 3', 'Shared typography, color, and component styles cover navigation, cards, forms, and detail screens.'],
+            ['Reusable catalogs', 'A shared catalog layout handles search, price filters, and listing cards across four categories.'],
+            ['Saved places', 'Hydrated BLoC shares favorites between Explore, the catalogs, details, and the Saved tab.'],
         ],
         note: {
-            title: 'Project context',
-            text: 'The team presented Hidden Treasures as its final project for the Digital Egypt Pioneers Initiative cross-platform mobile development track.',
+            title: 'About the screenshots',
+            text: 'The redesigned app was captured from its Flutter web build at phone dimensions using sample listings. The graduation presentation below documents the original team interface.',
         },
-        stack: ['Flutter', 'Dart', 'Firebase Authentication', 'BLoC', 'HydratedBloc', 'Google Maps API', 'Geolocation'],
+        stack: ['Flutter', 'Dart', 'Material 3', 'Hydrated BLoC', 'Firebase', 'Flutter Map'],
     },
 };

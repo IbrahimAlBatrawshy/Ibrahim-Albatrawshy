@@ -131,6 +131,7 @@ export default function WaterTransition() {
             <div className="landscape-view">
                 <div className="water-window"><canvas ref={canvas} /></div>
             </div>
+            <div className="forest-mist" />
             <div className="water-impact" ref={impactPoint}>
                 <span className="water-drop" />
                 <span className="water-splash" />

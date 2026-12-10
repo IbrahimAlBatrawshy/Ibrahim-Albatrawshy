@@ -28,7 +28,7 @@ export default function Navbar({ homePath = '' }) {
         <header className="site-header" onKeyDown={closeOnEscape}>
             <div className="shell nav-inner">
                 <a className="wordmark" href={`${homePath}#home`} onClick={() => setMenuOpen(false)}>
-                    <span className="wordmark-icon" aria-hidden="true">IA</span>
+                    <img className="wordmark-icon" src="/developer-avatar.png" width="34" height="34" alt="" />
                     {personalInfo.name}
                 </a>
                 <div className="nav-actions">
