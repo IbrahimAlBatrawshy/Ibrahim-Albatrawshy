@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { HiArrowLeft, HiArrowRight, HiArrowUpRight } from 'react-icons/hi2';
 import { projects } from '../data';
 import { desktopEffectsQuery, reducedMotionQuery } from '../motion';
+import IPhoneMockup from './IPhoneMockup';
 
 const filters = [
     { label: 'All', value: 'All' },
@@ -31,11 +32,11 @@ function resetDeviceTilt(event) {
     event.currentTarget.style.removeProperty('--device-tilt-y');
 }
 
-function ProjectCover({ project, active }) {
+function ProjectCover({ project, active, detailsUrl }) {
     const device = project.device ?? 'laptop';
     const Cover = project.slug && !project.video ? 'a' : 'div';
     const link = Cover === 'a' ? {
-        href: '?project=' + project.slug,
+        href: detailsUrl,
         'aria-label': 'Open details for ' + project.title,
     } : {};
     const preview = project.video ? (
@@ -47,21 +48,32 @@ function ProjectCover({ project, active }) {
     return (
         <Cover className="project-media" data-device={device} onPointerMove={active ? tiltDevice : undefined} onPointerLeave={resetDeviceTilt} {...link}>
             {project.secondaryImage && (
-                <div className="iphone-mockup project-companion" aria-hidden="true">
-                    <img src={project.secondaryImage} alt="" loading={active ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+                <div className="project-companion" aria-hidden="true">
+                    <IPhoneMockup>
+                        <img src={project.secondaryImage} alt="" loading={active ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+                    </IPhoneMockup>
                 </div>
             )}
             <div className="project-device">
-                <div className={device === 'iphone' ? 'iphone-mockup' : 'project-screen'}>{preview}</div>
+                {device === 'iphone' ? <IPhoneMockup>{preview}</IPhoneMockup> : <div className="project-screen">{preview}</div>}
             </div>
         </Cover>
     );
 }
 
-function ProjectSlide({ project, position, total, active }) {
+function ProjectSlide({ project, position, total, active, filtered }) {
+    const [screen, setScreen] = useState('Explore');
+    const detailsUrl = '?project=' + project.slug + (filtered ? '&filtered=1' : '');
     return (
-        <article className="project" aria-roledescription="slide" aria-label={position + ' of ' + total} inert={!active}>
-            <ProjectCover project={project} active={active} />
+        <article className="project" data-screen={project.secondaryImage ? screen : undefined} aria-roledescription="slide" aria-label={position + ' of ' + total} inert={!active}>
+            <ProjectCover project={project} active={active} detailsUrl={detailsUrl} />
+            {project.secondaryImage && (
+                <div className="screen-picker" role="group" aria-label="App preview">
+                    {['Explore', 'Events'].map(label => (
+                        <button type="button" key={label} aria-pressed={screen === label} onClick={() => setScreen(label)}>{label}</button>
+                    ))}
+                </div>
+            )}
             <div className="project-copy">
                 <p className="eyebrow">{categoryLabels[project.category]}</p>
                 <h3>{project.title}</h3>
@@ -71,7 +83,7 @@ function ProjectSlide({ project, position, total, active }) {
                 </ul>
                 <div className="project-links">
                     {project.slug && (
-                        <a className="text-link project-details-link" href={'?project=' + project.slug} aria-label={'View details for ' + project.title}>
+                        <a className="text-link project-details-link" href={detailsUrl} aria-label={'View details for ' + project.title}>
                             View details <HiArrowRight aria-hidden="true" />
                         </a>
                     )}
@@ -91,10 +103,15 @@ function ProjectSlide({ project, position, total, active }) {
     );
 }
 
-function ProjectCarousel({ items }) {
+function ProjectCarousel({ items, initialIndex, filtered }) {
     const track = useRef(null);
-    const [current, setCurrent] = useState(0);
+    const [current, setCurrent] = useState(initialIndex);
     const last = items.length - 1;
+
+    useLayoutEffect(() => {
+        const carousel = track.current;
+        carousel.scrollLeft = carousel.children[initialIndex].offsetLeft - carousel.firstElementChild.offsetLeft;
+    }, [initialIndex]);
 
     function goTo(index) {
         if (index < 0 || index > last) return;
@@ -127,6 +144,9 @@ function ProjectCarousel({ items }) {
                     <span className="project-position" aria-hidden="true">
                         <strong>{formatPosition(current + 1)}</strong> / {formatPosition(items.length)}
                     </span>
+                    <div className="project-progress" aria-hidden="true">
+                        {items.map((item, index) => <span key={item.id} data-active={index === current || undefined} />)}
+                    </div>
                     <div className="project-arrows" role="group" aria-label="Carousel controls">
                         <button type="button" aria-label="Previous project" aria-disabled={current === 0} onClick={() => goTo(current - 1)}><HiArrowLeft aria-hidden="true" /></button>
                         <button type="button" aria-label="Next project" aria-disabled={current === last} onClick={() => goTo(current + 1)}><HiArrowRight aria-hidden="true" /></button>
@@ -136,7 +156,7 @@ function ProjectCarousel({ items }) {
             <p className="sr-only" aria-live="polite" aria-atomic="true">{current + 1} of {items.length}. {items[current].title}</p>
             <div className="project-list" data-multiple={last > 0 || undefined} ref={track} role="group" aria-label="Project slides" tabIndex={last > 0 ? 0 : undefined} onScroll={handleScroll} onKeyDown={handleKeyDown}>
                 {items.map((project, index) => (
-                    <ProjectSlide key={project.id} project={project} position={index + 1} total={items.length} active={index === current} />
+                    <ProjectSlide key={project.id} project={project} position={index + 1} total={items.length} active={index === current} filtered={filtered} />
                 ))}
             </div>
             {last > 0 && (
@@ -157,25 +177,29 @@ function ProjectCarousel({ items }) {
 }
 
 export default function Projects() {
-    const [filter, setFilter] = useState('All');
+    const [selection, setSelection] = useState(() => {
+        const params = new URLSearchParams(window.location.search);
+        const selected = projects.find(item => item.slug === params.get('work'));
+        return { filter: params.has('filtered') && selected ? selected.category : 'All', selected };
+    });
+    const { filter, selected } = selection;
     const visibleProjects = filter === 'All' ? projects : projects.filter(project => project.category === filter);
 
     return (
         <section className="section shell projects-section" aria-labelledby="projects-title">
             <div className="projects-heading">
-                <div>
-                    <h2 id="projects-title">Selected work</h2>
-                    <p>Mobile apps, websites, and Windows software.</p>
-                </div>
+                <h2 id="projects-title">Selected <em>work</em></h2>
                 <div className="filters" role="group" aria-label="Filter projects">
                     {filters.map(({ label, value }) => (
-                        <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
+                        <button key={value} type="button" aria-pressed={filter === value} onClick={() => {
+                            if (filter !== value) setSelection({ filter: value });
+                        }}>
                             {label}
                         </button>
                     ))}
                 </div>
             </div>
-            <ProjectCarousel key={filter} items={visibleProjects} />
+            <ProjectCarousel key={filter} items={visibleProjects} filtered={filter !== 'All'} initialIndex={Math.max(0, visibleProjects.indexOf(selected))} />
         </section>
     );
 }

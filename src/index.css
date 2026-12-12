@@ -402,7 +402,7 @@ body { margin: 0; line-height: 1.6; }
   margin-bottom: clamp(22px, 4vw, 52px);
 }
 .projects-heading h2 { font-size: clamp(2.7rem, 7vw, 6rem); line-height: .98; letter-spacing: -.075em; }
-.projects-heading p { margin-top: 1rem; color: var(--muted); }
+.screen-picker { display: none; }
 .section-heading { margin-bottom: clamp(18px, 3vw, 32px); padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
 .filters { display: flex; flex-wrap: wrap; gap: .12rem; padding: .25rem; border-radius: 22px; width: fit-content; }
 .filters button { min-height: 34px; padding: .35rem .83rem; border-radius: 18px; color: var(--muted); font-size: .875rem; font-weight: 650; }
@@ -414,10 +414,14 @@ body { margin: 0; line-height: 1.6; }
 }
 .project-toolbar {
   display: flex;
+  gap: 1rem;
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--project-gap);
 }
+.project-progress { display: flex; gap: 5px; flex: 1; }
+.project-progress span { flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 21%, transparent); }
+.project-progress span[data-active] { background: var(--accent); }
 .project-position { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .project-position strong { color: var(--ink); }
 .project-arrows { display: flex; align-items: center; }
@@ -557,21 +561,59 @@ body { margin: 0; line-height: 1.6; }
 .iphone-mockup {
   position: relative;
   width: min(100%, 210px);
-  aspect-ratio: 450 / 910;
-  background: url('./assets/phone-titanium.webp') center / 100% 100% no-repeat;
-  filter: drop-shadow(0 19px 17px #08130c77);
+  aspect-ratio: 71.5 / 149.6;
+  --iphone-rail: #a6b69d;
+  border: 1px solid var(--iphone-rail);
+  border-radius: 17.5% / 8.4%;
+  background: linear-gradient(140deg, #edf3e8, var(--iphone-rail) 23%, #526450 69%, #c9d5c3);
+  box-shadow: 0 17px 24px -9px #070f0c9c, inset 0 0 0 1px #e3ebdf70;
 }
-.iphone-mockup > img {
+.iphone-mockup::before, .iphone-mockup::after {
+  content: "";
   position: absolute;
-  inset: 1.5% 4.8%;
-  width: 90.4%;
-  height: 97%;
-  border-radius: 16% / 7.6%;
-  object-fit: cover;
+  width: 1.7%;
+  border-radius: 3px;
+  background: var(--iphone-rail);
+}
+.iphone-mockup::before {
+  inset: 19% auto auto -1.7%;
+  height: 5.6%;
+}
+.iphone-mockup::after {
+  inset: 25% -1.7% auto auto;
+  height: 9%;
+}
+.iphone-display {
+  position: absolute;
+  inset: .9% 1.9%;
+  display: grid;
+  grid-template-rows: 7.9% minmax(0, 1fr) 3.5%;
+  justify-items: center;
+  align-items: center;
+  overflow: hidden;
+  border: clamp(1px, .32vw, 3px) solid #121512;
+  border-radius: 16.5% / 7.9%;
+  background: #f6f3eb;
+}
+.iphone-display::before, .iphone-display::after {
+  content: "";
+  border-radius: 999px;
+  background: #131514;
+}
+.iphone-display::before { width: 26%; height: 40%; }
+.iphone-display::after { width: 31%; height: 21%; }
+.iphone-display > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  object-fit: contain;
 }
 .project-media[data-device="iphone"] .project-device {
   width: min(46%, 205px);
-  aspect-ratio: 450 / 910;
+  aspect-ratio: auto;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -582,10 +624,11 @@ body { margin: 0; line-height: 1.6; }
 .project-media[data-device="iphone"]:has(.project-companion) .project-device { margin-inline-start: 18%; }
 .project-media[data-device="iphone"] .project-companion {
   position: absolute;
-  left: 18%;
+  left: 17%;
   width: min(33%, 172px);
-  transform: translateY(5%) rotate(-13deg);
+  transform: translateY(5%) rotate(-11deg);
 }
+.project-companion .iphone-mockup { --iphone-rail: #9cabba; }
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-device {
     transform: perspective(850px) rotateX(var(--device-tilt-x, 0deg)) rotateY(var(--device-tilt-y, 0deg));
@@ -654,8 +697,36 @@ body { margin: 0; line-height: 1.6; }
 @media (max-width: 768px) {
   .landscape-section .project-carousel .project { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
   .project-media { order: -1; min-height: 0; aspect-ratio: 1.3; }
-  .project-media[data-device="iphone"] .project-device { width: min(36%, 175px); }
-  .project-media[data-device="iphone"] .project-companion { left: 22%; width: min(29%, 145px); }
+  .project[data-screen] .project-media {
+    grid-area: 1 / 1;
+    aspect-ratio: auto;
+    padding: 16px 0 64px;
+  }
+  .project[data-screen] .project-media :is(.project-device, .project-companion) {
+    position: relative;
+    inset: auto;
+    width: min(51%, 190px);
+    transform: none;
+  }
+  .project-media[data-device="iphone"]:has(.project-companion) .project-device { margin-inline-start: 0; }
+  .project[data-screen="Explore"] .project-companion,
+  .project[data-screen="Events"] .project-device { display: none; }
+  .screen-picker {
+    grid-area: 1 / 1;
+    place-self: end center;
+    z-index: 1;
+    display: flex;
+    margin-bottom: 10px;
+    padding: 3px;
+    border-radius: 24px;
+    border: 1px solid #ffffff38;
+    background: #112922;
+    color: #e4f2e9;
+    font-size: .83rem;
+    font-weight: 700;
+  }
+  .screen-picker button { padding: 8px 16px; border-radius: inherit; }
+  .screen-picker button[aria-pressed="true"] { background: #b7dfc5; color: #142b22; }
   .project-page { display: grid; grid-template-columns: 1fr; gap: .3rem; }
   .project-page-preview { width: 100%; aspect-ratio: 2.15; }
   .project-page span:last-child { overflow-wrap: anywhere; }
@@ -711,7 +782,7 @@ body { margin: 0; line-height: 1.6; }
   background: radial-gradient(ellipse at 50% 25%, #c3a97990, transparent 70%), #1f352d;
 }
 .case-phone-preview .iphone-mockup { width: min(78%, 232px); }
-.case-phone-preview .iphone-mockup > img { width: 90.4%; height: 97%; border-radius: 16% / 7.6%; }
+.case-phone-preview .iphone-display > img { height: 100%; border-radius: 0; }
 .case-phone-preview figcaption { color: #e2eae0; }
 .case-body { padding-block: 24px clamp(45px, 7vw, 88px); }
 .case-index { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--accent); font-size: .9rem; font-weight: 650; }

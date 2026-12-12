@@ -2,10 +2,13 @@ import { useEffect } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import { HiArrowLeft, HiArrowUpRight } from 'react-icons/hi2';
 import { personalInfo } from '../data';
+import IPhoneMockup from './IPhoneMockup';
 
 export default function ProjectDetails({ project, details }) {
     const presentation = details.gallery?.presentation;
     const phoneGallery = project.device === 'iphone';
+    const filtered = new URLSearchParams(window.location.search).has('filtered');
+    const backUrl = './?work=' + project.slug + (filtered ? '&filtered=1' : '') + '#projects-title';
 
     useEffect(() => {
         const previous = document.title;
@@ -17,7 +20,7 @@ export default function ProjectDetails({ project, details }) {
         <article className="case-study" data-project={project.slug} aria-labelledby="case-title">
             <header className="case-intro">
                 <div className="shell">
-                    <a className="text-link case-back" href="./#projects-title">
+                    <a className="text-link case-back" href={backUrl}>
                         <HiArrowLeft aria-hidden="true" /> Back to projects
                     </a>
                     <div className="case-intro-grid">
@@ -38,7 +41,7 @@ export default function ProjectDetails({ project, details }) {
                         </div>
                         <figure className={project.device === 'iphone' ? 'case-preview case-phone-preview' : 'case-preview'}>
                             {project.device === 'iphone' ? (
-                                <div className="iphone-mockup"><img src={project.image} alt={details.imageAlt ?? project.imageAlt} decoding="async" /></div>
+                                <IPhoneMockup><img src={project.image} alt={details.imageAlt ?? project.imageAlt} decoding="async" /></IPhoneMockup>
                             ) : (
                                 <img src={project.image} alt={details.imageAlt ?? project.imageAlt} decoding="async" />
                             )}

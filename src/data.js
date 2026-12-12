@@ -12,7 +12,7 @@ import imgStoreManagement from './assets/systemstore-dashboard.png';
 export const personalInfo = {
     name: "Ibrahim Al-Batrawshy",
     role: "Software Engineer | Flutter & React",
-    tagline: "I build Flutter mobile apps, React websites, and Windows desktop software, including retail POS systems, online shops, and learning apps.",
+    tagline: "I build mobile apps with Flutter, websites with React, and Windows software for retailers.",
     about: "I'm a junior software engineer with training in React at ITI and Flutter at DEPI. I've worked on responsive interfaces, Firebase sign-in, and apps that keep their state between sessions.",
     socials: [
         { label: "LinkedIn", icon: FaLinkedin, url: "https://www.linkedin.com/in/ibrahimal-batrawshy/" },
@@ -114,7 +114,7 @@ export const projects = [
         device: "iphone",
         shortTitle: "Hidden Treasures",
         title: "Hidden Treasures – DEPI",
-        description: "A Flutter travel guide with a redesigned discovery experience for stays, dining, events, and car rentals, plus maps and saved places.",
+        description: "Explore Egypt with a Flutter travel guide. Find stays and local events on a map, then save places for your trip.",
         tags: ["Flutter", "Dart", "Material 3", "Hydrated BLoC"],
         category: "Flutter",
         githubUrl: "https://github.com/IbrahimAlBatrawshy/Hidden-Treasures",
